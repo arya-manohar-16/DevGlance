@@ -16,7 +16,7 @@
     "devglance": "file:..",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "inngest": "^3.44.3",
+    "inngest": "^4.5.1",
     "mongoose": "^8.19.1"
   },
   "devDependencies": {
