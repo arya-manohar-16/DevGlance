@@ -1,7 +1,10 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui"{
+  themes: all 
+}
+
 @plugin "daisyui/theme" {
-  name: "updated business";
+  name: "business";
   default: false;
   prefersdark: false;
   color-scheme: "dark";
@@ -25,8 +28,8 @@
   --color-warning-content: oklch(15.496% 0.023 81.519);
   --color-error: oklch(51.61% 0.146 29.674);
   --color-error-content: oklch(90.322% 0.029 29.674);
-  --radius-selector: 2rem;
-  --radius-field: 0.25rem;
+  --radius-selector: 1rem;
+  --radius-field: 1rem;
   --radius-box: 2rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
@@ -34,3 +37,4 @@
   --depth: 0;
   --noise: 0;
 }
+
