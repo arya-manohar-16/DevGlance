@@ -1,4 +1,4 @@
- export const PROBLEMS = {
+export const PROBLEMS = {
   "two-sum": {
     id: "two-sum",
     title: "Two Sum",
@@ -65,11 +65,95 @@ class Solution {
         System.out.println(Arrays.toString(twoSum(new int[]{3, 3}, 6))); // Expected: [0, 1]
     }
 }`,
+      c: `#include <stdio.h>
+
+int main() {
+    // Write your solution here
+
+    return 0;
+}`,
+      cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    // Write your solution here
+    return {};
+}
+
+int main() {
+    vector<int> nums1 = {2, 7, 11, 15};
+    vector<int> nums2 = {3, 2, 4};
+    vector<int> nums3 = {3, 3};
+
+    // Expected: [0, 1]
+    // Expected: [1, 2]
+    // Expected: [0, 1]
+
+    return 0;
+}`,
+      typescript: `function twoSum(nums: number[], target: number): number[] {
+    // Write your solution here
+    return [];
+}
+
+// Test cases
+console.log(twoSum([2, 7, 11, 15], 9)); // Expected: [0, 1]
+console.log(twoSum([3, 2, 4], 6)); // Expected: [1, 2]
+console.log(twoSum([3, 3], 6)); // Expected: [0, 1]`,
+      csharp: `
+using System;
+
+class Program
+{
+    static int[] TwoSum(int[] nums, int target)
+    {
+        // Write your solution here
+        return new int[0];
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("Expected: [0, 1]");
+        Console.WriteLine("Expected: [1, 2]");
+        Console.WriteLine("Expected: [0, 1]");
+    }
+}`,
+      go: `package main
+
+import "fmt"
+
+func twoSum(nums []int, target int) []int {
+    // Write your solution here
+    return []int{}
+}
+
+func main() {
+    fmt.Println(twoSum([]int{2, 7, 11, 15}, 9)) // Expected: [0 1]
+    fmt.Println(twoSum([]int{3, 2, 4}, 6))      // Expected: [1 2]
+    fmt.Println(twoSum([]int{3, 3}, 6))         // Expected: [0 1]
+}`,
+      rust: `fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+    // Write your solution here
+    vec![]
+}
+
+fn main() {
+    println!("{:?}", two_sum(vec![2, 7, 11, 15], 9)); // Expected: [0, 1]
+    println!("{:?}", two_sum(vec![3, 2, 4], 6));      // Expected: [1, 2]
+    println!("{:?}", two_sum(vec![3, 3], 6));         // Expected: [0, 1]
+}`,
     },
     expectedOutput: {
       javascript: "[0,1]\n[1,2]\n[0,1]",
+      typescript: "[0,1]\n[1,2]\n[0,1]",
       python: "[0, 1]\n[1, 2]\n[0, 1]",
       java: "[0, 1]\n[1, 2]\n[0, 1]",
+      c: "",
+      cpp: "",
+      csharp: "",
+      go: "[0 1]\n[1 2]\n[0 1]",
+      rust: "[0, 1]\n[1, 2]\n[0, 1]",
     },
   },
 
@@ -80,7 +164,9 @@ class Solution {
     category: "String • Two Pointers",
     description: {
       text: "Write a function that reverses a string. The input string is given as an array of characters s.",
-      notes: ["You must do this by modifying the input array in-place with O(1) extra memory."],
+      notes: [
+        "You must do this by modifying the input array in-place with O(1) extra memory.",
+      ],
     },
     examples: [
       {
@@ -137,11 +223,131 @@ class Solution {
         System.out.println(Arrays.toString(test2)); // Expected: [h, a, n, n, a, H]
     }
 }`,
+      typescript: `function reverseString(s: string[]): void {
+    // Write your solution here
+}
+
+// Test cases
+let test1 = ["h","e","l","l","o"];
+reverseString(test1);
+console.log(test1); // Expected: ["o","l","l","e","h"]
+
+let test2 = ["H","a","n","n","a","h"];
+reverseString(test2);
+console.log(test2); // Expected: ["h","a","n","n","a","H"]`,
+      c: `#include <stdio.h>
+
+void reverseString(char s[], int length) {
+    // Write your solution here
+}
+
+void printArray(char s[], int length) {
+    printf("[");
+    for(int i = 0; i < length; i++) {
+        printf("\"%c\"", s[i]);
+        if(i < length - 1) printf(",");
+    }
+    printf("]\\n");
+}
+
+int main() {
+    char test1[] = {'h','e','l','l','o'};
+    reverseString(test1, 5);
+    printArray(test1, 5);
+
+    char test2[] = {'H','a','n','n','a','h'};
+    reverseString(test2, 6);
+    printArray(test2, 6);
+
+    return 0;
+}`,
+      cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+void reverseString(vector<char>& s) {
+    // Write your solution here
+}
+
+void printVector(const vector<char>& s) {
+    cout << "[";
+    for(int i = 0; i < s.size(); i++) {
+        cout << "\\"" << s[i] << "\\"";
+        if(i < s.size() - 1) cout << ",";
+    }
+    cout << "]" << endl;
+}
+
+int main() {
+    vector<char> test1 = {'h','e','l','l','o'};
+    reverseString(test1);
+    printVector(test1);
+
+    vector<char> test2 = {'H','a','n','n','a','h'};
+    reverseString(test2);
+    printVector(test2);
+}`,
+      csharp: `using System;
+
+class Program
+{
+    static void ReverseString(char[] s)
+    {
+        // Write your solution here
+    }
+
+    static void Main()
+    {
+        char[] test1 = {'h','e','l','l','o'};
+        ReverseString(test1);
+        Console.WriteLine($"[\\"{string.Join("\\",\\"", test1)}\\"]");
+
+        char[] test2 = {'H','a','n','n','a','h'};
+        ReverseString(test2);
+        Console.WriteLine($"[\\"{string.Join("\\",\\"", test2)}\\"]");
+    }
+}`,
+      go: `package main
+
+import "fmt"
+
+func reverseString(s []byte) {
+    // Write your solution here
+}
+
+func main() {
+    test1 := []byte{'h','e','l','l','o'}
+    reverseString(test1)
+    fmt.Println(string(test1))
+
+    test2 := []byte{'H','a','n','n','a','h'}
+    reverseString(test2)
+    fmt.Println(string(test2))
+}`,
+      rust: `fn reverse_string(s: &mut Vec<char>) {
+    // Write your solution here
+}
+
+fn main() {
+    let mut test1 = vec!['h','e','l','l','o'];
+    reverse_string(&mut test1);
+    println!("{:?}", test1);
+
+    let mut test2 = vec!['H','a','n','n','a','h'];
+    reverse_string(&mut test2);
+    println!("{:?}", test2);
+}`,
     },
     expectedOutput: {
       javascript: '["o","l","l","e","h"]\n["h","a","n","n","a","H"]',
       python: "['o', 'l', 'l', 'e', 'h']\n['h', 'a', 'n', 'n', 'a', 'H']",
       java: "[o, l, l, e, h]\n[h, a, n, n, a, H]",
+      typescript: '["o","l","l","e","h"]\n["h","a","n","n","a","H"]',
+      c: '["o","l","l","e","h"]\n["h","a","n","n","a","H"]',
+      cpp: '["o","l","l","e","h"]\n["h","a","n","n","a","H"]',
+      csharp: '["o","l","l","e","h"]\n["h","a","n","n","a","H"]',
+      go: "olleh\nhannaH",
+      rust: "['o', 'l', 'l', 'e', 'h']\n['h', 'a', 'n', 'n', 'a', 'H']",
     },
   },
 
@@ -152,7 +358,9 @@ class Solution {
     category: "String • Two Pointers",
     description: {
       text: "A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.",
-      notes: ["Given a string s, return true if it is a palindrome, or false otherwise."],
+      notes: [
+        "Given a string s, return true if it is a palindrome, or false otherwise.",
+      ],
     },
     examples: [
       {
@@ -172,7 +380,10 @@ class Solution {
           's is an empty string "" after removing non-alphanumeric characters. Since an empty string reads the same forward and backward, it is a palindrome.',
       },
     ],
-    constraints: ["1 ≤ s.length ≤ 2 * 10⁵", "s consists only of printable ASCII characters"],
+    constraints: [
+      "1 ≤ s.length ≤ 2 * 10⁵",
+      "s consists only of printable ASCII characters",
+    ],
     starterCode: {
       javascript: `function isPalindrome(s) {
   // Write your solution here
@@ -204,11 +415,101 @@ print(isPalindrome(" "))  # Expected: True`,
         System.out.println(isPalindrome(" ")); // Expected: true
     }
 }`,
+      typescript: `function isPalindrome(s: string): boolean {
+    // Write your solution here
+    return false;
+}
+
+// Test cases
+console.log(isPalindrome("A man, a plan, a canal: Panama")); // Expected: true
+console.log(isPalindrome("race a car")); // Expected: false
+console.log(isPalindrome(" ")); // Expected: true`,
+
+      c: `#include <stdio.h>
+#include <stdbool.h>
+
+bool isPalindrome(char* s) {
+    // Write your solution here
+    return false;
+}
+
+int main() {
+    printf("%s\\n", isPalindrome("A man, a plan, a canal: Panama") ? "true" : "false");
+    printf("%s\\n", isPalindrome("race a car") ? "true" : "false");
+    printf("%s\\n", isPalindrome(" ") ? "true" : "false");
+    return 0;
+}`,
+
+      cpp: `#include <iostream>
+#include <string>
+using namespace std;
+
+bool isPalindrome(string s) {
+    // Write your solution here
+    return false;
+}
+
+int main() {
+    cout << boolalpha;
+    cout << isPalindrome("A man, a plan, a canal: Panama") << endl;
+    cout << isPalindrome("race a car") << endl;
+    cout << isPalindrome(" ") << endl;
+}`,
+
+      csharp: `using System;
+
+class Program
+{
+    static bool IsPalindrome(string s)
+    {
+        // Write your solution here
+        return false;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(IsPalindrome("A man, a plan, a canal: Panama"));
+        Console.WriteLine(IsPalindrome("race a car"));
+        Console.WriteLine(IsPalindrome(" "));
+    }
+}`,
+
+      go: `package main
+
+import "fmt"
+
+func isPalindrome(s string) bool {
+    // Write your solution here
+    return false
+}
+
+func main() {
+    fmt.Println(isPalindrome("A man, a plan, a canal: Panama"))
+    fmt.Println(isPalindrome("race a car"))
+    fmt.Println(isPalindrome(" "))
+}`,
+
+      rust: `fn is_palindrome(s: String) -> bool {
+    // Write your solution here
+    false
+}
+
+fn main() {
+    println!("{}", is_palindrome("A man, a plan, a canal: Panama".to_string()));
+    println!("{}", is_palindrome("race a car".to_string()));
+    println!("{}", is_palindrome(" ".to_string()));
+}`,
     },
     expectedOutput: {
       javascript: "true\nfalse\ntrue",
       python: "True\nFalse\nTrue",
       java: "true\nfalse\ntrue",
+      typescript: "true\nfalse\ntrue",
+      c: "true\nfalse\ntrue",
+      cpp: "true\nfalse\ntrue",
+      csharp: "True\nFalse\nTrue",
+      go: "true\nfalse\ntrue",
+      rust: "true\nfalse\ntrue",
     },
   },
 
@@ -270,11 +571,108 @@ print(maxSubArray([5,4,-1,7,8]))  # Expected: 23`,
         System.out.println(maxSubArray(new int[]{5,4,-1,7,8})); // Expected: 23
     }
 }`,
+      typescript: `function maxSubArray(nums: number[]): number {
+    // Write your solution here
+    return 0;
+}
+
+// Test cases
+console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4])); // Expected: 6
+console.log(maxSubArray([1])); // Expected: 1
+console.log(maxSubArray([5,4,-1,7,8])); // Expected: 23`,
+
+      c: `#include <stdio.h>
+
+int maxSubArray(int nums[], int size) {
+    // Write your solution here
+    return 0;
+}
+
+int main() {
+    int nums1[] = {-2,1,-3,4,-1,2,1,-5,4};
+    int nums2[] = {1};
+    int nums3[] = {5,4,-1,7,8};
+
+    printf("%d\\n", maxSubArray(nums1, 9)); // Expected: 6
+    printf("%d\\n", maxSubArray(nums2, 1)); // Expected: 1
+    printf("%d\\n", maxSubArray(nums3, 5)); // Expected: 23
+
+    return 0;
+}`,
+
+      cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int maxSubArray(vector<int>& nums) {
+    // Write your solution here
+    return 0;
+}
+
+int main() {
+    vector<int> nums1 = {-2,1,-3,4,-1,2,1,-5,4};
+    vector<int> nums2 = {1};
+    vector<int> nums3 = {5,4,-1,7,8};
+
+    cout << maxSubArray(nums1) << endl; // Expected: 6
+    cout << maxSubArray(nums2) << endl; // Expected: 1
+    cout << maxSubArray(nums3) << endl; // Expected: 23
+}`,
+
+      csharp: `using System;
+
+class Program
+{
+    static int MaxSubArray(int[] nums)
+    {
+        // Write your solution here
+        return 0;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(MaxSubArray(new int[] {-2,1,-3,4,-1,2,1,-5,4})); // Expected: 6
+        Console.WriteLine(MaxSubArray(new int[] {1})); // Expected: 1
+        Console.WriteLine(MaxSubArray(new int[] {5,4,-1,7,8})); // Expected: 23
+    }
+}`,
+
+      go: `package main
+
+import "fmt"
+
+func maxSubArray(nums []int) int {
+    // Write your solution here
+    return 0
+}
+
+func main() {
+    fmt.Println(maxSubArray([]int{-2,1,-3,4,-1,2,1,-5,4})) // Expected: 6
+    fmt.Println(maxSubArray([]int{1})) // Expected: 1
+    fmt.Println(maxSubArray([]int{5,4,-1,7,8})) // Expected: 23
+}`,
+
+      rust: `fn max_sub_array(nums: Vec<i32>) -> i32 {
+    // Write your solution here
+    0
+}
+
+fn main() {
+    println!("{}", max_sub_array(vec![-2,1,-3,4,-1,2,1,-5,4])); // Expected: 6
+    println!("{}", max_sub_array(vec![1])); // Expected: 1
+    println!("{}", max_sub_array(vec![5,4,-1,7,8])); // Expected: 23
+}`,
     },
     expectedOutput: {
       javascript: "6\n1\n23",
       python: "6\n1\n23",
       java: "6\n1\n23",
+      typescript: "6\n1\n23",
+      c: "6\n1\n23",
+      cpp: "6\n1\n23",
+      csharp: "6\n1\n23",
+      go: "6\n1\n23",
+      rust: "6\n1\n23",
     },
   },
 
@@ -332,11 +730,100 @@ print(maxArea([1,1]))  # Expected: 1`,
         System.out.println(maxArea(new int[]{1,1})); // Expected: 1
     }
 }`,
+      typescript: `function maxArea(height: number[]): number {
+    // Write your solution here
+    return 0;
+}
+
+// Test cases
+console.log(maxArea([1,8,6,2,5,4,8,3,7])); // Expected: 49
+console.log(maxArea([1,1])); // Expected: 1`,
+
+      c: `#include <stdio.h>
+
+int maxArea(int height[], int size) {
+    // Write your solution here
+    return 0;
+}
+
+int main() {
+    int height1[] = {1,8,6,2,5,4,8,3,7};
+    int height2[] = {1,1};
+
+    printf("%d\\n", maxArea(height1, 9)); // Expected: 49
+    printf("%d\\n", maxArea(height2, 2)); // Expected: 1
+
+    return 0;
+}`,
+
+      cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int maxArea(vector<int>& height) {
+    // Write your solution here
+    return 0;
+}
+
+int main() {
+    vector<int> height1 = {1,8,6,2,5,4,8,3,7};
+    vector<int> height2 = {1,1};
+
+    cout << maxArea(height1) << endl; // Expected: 49
+    cout << maxArea(height2) << endl; // Expected: 1
+}`,
+
+      csharp: `using System;
+
+class Program
+{
+    static int MaxArea(int[] height)
+    {
+        // Write your solution here
+        return 0;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(MaxArea(new int[] {1,8,6,2,5,4,8,3,7})); // Expected: 49
+        Console.WriteLine(MaxArea(new int[] {1,1})); // Expected: 1
+    }
+}`,
+
+      go: `package main
+
+import "fmt"
+
+func maxArea(height []int) int {
+    // Write your solution here
+    return 0
+}
+
+func main() {
+    fmt.Println(maxArea([]int{1,8,6,2,5,4,8,3,7})) // Expected: 49
+    fmt.Println(maxArea([]int{1,1})) // Expected: 1
+}`,
+
+      rust: `fn max_area(height: Vec<i32>) -> i32 {
+    // Write your solution here
+    0
+}
+
+fn main() {
+    println!("{}", max_area(vec![1,8,6,2,5,4,8,3,7])); // Expected: 49
+    println!("{}", max_area(vec![1,1])); // Expected: 1
+}`,
     },
     expectedOutput: {
       javascript: "49\n1",
       python: "49\n1",
       java: "49\n1",
+      typescript: "49\n1",
+      c: "49\n1",
+      cpp: "49\n1",
+      csharp: "49\n1",
+      go: "49\n1",
+      rust: "49\n1",
     },
   },
 };
@@ -356,5 +843,35 @@ export const LANGUAGE_CONFIG = {
     name: "Java",
     icon: "/java.png",
     monacoLang: "java",
+  },
+  typescript: {
+    name: "TypeScript",
+    icon: "/typescript.png",
+    monacoLang: "typescript",
+  },
+  c: {
+    name: "C",
+    icon: "/c.png",
+    monacoLang: "c",
+  },
+  cpp: {
+    name: "C++",
+    icon: "/cpp.png",
+    monacoLang: "cpp",
+  },
+  csharp: {
+    name: "C#",
+    icon: "/csharp.png",
+    monacoLang: "csharp",
+  },
+  go: {
+    name: "Go",
+    icon: "/go.png",
+    monacoLang: "go",
+  },
+  rust: {
+    name: "Rust",
+    icon: "/rust.png",
+    monacoLang: "rust",
   },
 };
