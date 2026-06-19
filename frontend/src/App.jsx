@@ -24,5 +24,3 @@ function App() {
 }
 
 export default App
-
-// todo: react-query with tanstack
