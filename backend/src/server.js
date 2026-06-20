@@ -18,7 +18,7 @@ const __dirname = path.resolve();
 
 app.use(express.json());
 // credentials: true allows cookies to be sent in cross-origin requests, which is necessary for authentication
-app.use(cors({origin: ENV.CLIENT_URL, credentials: true}));
+app.use(cors({origin: [ENV.CLIENT_URL, "http://localhost:5173",], credentials: true}));
 app.use(clerkMiddleware()); // this adds auth field to req object: req.auth()
 
 app.use('/api/inngest', serve({client:inngest, functions}));
