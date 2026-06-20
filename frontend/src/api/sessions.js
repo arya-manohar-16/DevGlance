@@ -13,7 +13,7 @@ export const sessionApi = {
         const response = await axiosInstance.get("/sessions/my-recent")
         return response.data
     },
-    getSessionbyId: async(id)=>{
+    getSessionById: async(id)=>{
         const response = await axiosInstance.get(`/sessions/${id}`)
         return response.data
     },

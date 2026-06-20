@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 
 // Paste your onlinecompiler.io API key here
-const API_KEY = "adecc28a2042df26fc32312461d67a6f"; 
+const API_KEY = "16cf7335380dc73cd98d0ecdd244dea3"; 
 
 const COMPILERS = {
   javascript: "typescript-deno", // Deno runs standard JavaScript natively

@@ -94,8 +94,8 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
             ))
           ) : (
             <div className="text-center py-16">
-              <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl flex items-center justify-center">
-                <MonitorCog className="w-10 h-10 text-primary/50" />
+              <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-info/20 to-primary/20 rounded-3xl flex items-center justify-center">
+                <MonitorCog className="w-10 h-10 text-info" />
               </div>
               <p className="text-lg font-semibold opacity-70 mb-1">No active sessions</p>
               <p className="text-sm opacity-50">Be the first to create one!</p>

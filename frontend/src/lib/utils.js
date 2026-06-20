@@ -1,4 +1,7 @@
-export const getDifficultyBadgeClass = (difficulty) =>{
+export const getDifficultyBadgeClass = (difficulty) => {
+    // Guard clause: if difficulty is undefined or null, return the default badge
+    if (!difficulty) return "badge-ghost";
+
     switch(difficulty.toLowerCase()){
         case "easy" :
             return "badge-success";
