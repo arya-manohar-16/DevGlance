@@ -10,8 +10,8 @@ function WelcomeSection({ onCreateSession }) {
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-info to-primary flex items-center justify-center -mt-1">
-                <MonitorCog className="w-6 h-6 text-white" />
+              <div className="w-13 p-1 h-13 -mr-1 rounded-2xl bg-gradient-to-br from-info to-primary flex items-center justify-center -mt-1">
+                <img src="/logo_.png" alt="DevGlance Logo" />
               </div>
               <h1 className="text-5xl leading-[1.3] pb-3 font-black bg-gradient-to-r from-info to-primary-content bg-clip-text text-transparent">
                 Welcome back, {user?.firstName || "there"}!

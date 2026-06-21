@@ -13,11 +13,11 @@ function Navbar() {
           to={"/"}
           className="group flex items-center gap-3 hover:scale-105 transition-transform duration-200"
         >
-          <div className="size-10 rounded-xl bg-gradient-to-br from-info  to-primary flex items-center justify-center shadow-lg">
-            <MonitorCog className="size-6 text-white" />
+          <div className="size-13 rounded-xl -mt-3 -mb-4 flex items-center justify-center">
+            <img src="/logo_.png" alt="DevGlance Logo" />
           </div>
           <div className="flex flex-col">
-            <span className="font-black text-xl bg-gradient-to-r from-info to-primary-content bg-clip-text text-transparent font-mono tracking-wider">
+            <span className="font-bold text-xl bg-gradient-to-br from-info via-info to-info/80 bg-clip-text text-transparent font-mono tracking-wider">
               DevGlance
             </span>
             <span className="text-xs text-base-content/60 font-medium -mt-1">
