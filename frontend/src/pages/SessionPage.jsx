@@ -66,35 +66,34 @@ function SessionPage() {
     }
   }, [problemData, selectedLanguage]);
 
-  // --- ADD THIS NEW CODE BLOCK HERE ---
   // 1. Listen for code changes from the other user
   useEffect(() => {
     if (!channel || !user) return;
 
     const handleCodeSync = (event) => {
-      // If we receive a code-sync event, and we didn't send it ourselves, update the editor
-      if (event.type === 'custom.code_sync' && event.user.id !== user.id) {
+      // CHANGED: custom_code_sync
+      if (event.type === 'custom_code_sync' && event.user.id !== user.id) {
         setCode(event.code);
       }
     };
 
-    // Subscribe to the custom event
-    channel.on('custom.code_sync', handleCodeSync);
+    // CHANGED: custom_code_sync
+    channel.on('custom_code_sync', handleCodeSync);
 
-    // Cleanup listener when component unmounts
     return () => {
-      channel.off('custom.code_sync', handleCodeSync);
+      // CHANGED: custom_code_sync
+      channel.off('custom_code_sync', handleCodeSync);
     };
   }, [channel, user]);
 
   // 2. Broadcast our code changes to the other user
   const handleCodeChange = async (newCode) => {
-    setCode(newCode); // Update local editor instantly
+    setCode(newCode); 
     
     if (channel) {
       try {
         await channel.sendEvent({
-          type: 'custom.code_sync',
+          type: 'custom_code_sync', // CHANGED: custom_code_sync
           code: newCode,
         });
       } catch (error) {
@@ -102,7 +101,6 @@ function SessionPage() {
       }
     }
   };
-  // ------------------------------------
 
   const handleLanguageChange = (e) => {
     const newLang = e.target.value;
