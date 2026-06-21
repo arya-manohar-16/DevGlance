@@ -55,7 +55,6 @@ function SessionPage() {
   useEffect(() => {
     if (!session || !user || loadingSession) return;
     if (isHost || isParticipant) return;
-
     joinSessionMutation.mutate(id, { onSuccess: refetch });
     // remove the joinSessionMutation, refetch from dependencies to avoid infinite loop
   }, [session, user, loadingSession, isHost, isParticipant, id]);
@@ -66,6 +65,44 @@ function SessionPage() {
       setCode(problemData.starterCode[selectedLanguage]);
     }
   }, [problemData, selectedLanguage]);
+
+  // --- ADD THIS NEW CODE BLOCK HERE ---
+  // 1. Listen for code changes from the other user
+  useEffect(() => {
+    if (!channel || !user) return;
+
+    const handleCodeSync = (event) => {
+      // If we receive a code-sync event, and we didn't send it ourselves, update the editor
+      if (event.type === 'custom.code_sync' && event.user.id !== user.id) {
+        setCode(event.code);
+      }
+    };
+
+    // Subscribe to the custom event
+    channel.on('custom.code_sync', handleCodeSync);
+
+    // Cleanup listener when component unmounts
+    return () => {
+      channel.off('custom.code_sync', handleCodeSync);
+    };
+  }, [channel, user]);
+
+  // 2. Broadcast our code changes to the other user
+  const handleCodeChange = async (newCode) => {
+    setCode(newCode); // Update local editor instantly
+    
+    if (channel) {
+      try {
+        await channel.sendEvent({
+          type: 'custom.code_sync',
+          code: newCode,
+        });
+      } catch (error) {
+        console.error("Failed to sync code:", error);
+      }
+    }
+  };
+  // ------------------------------------
 
   const handleLanguageChange = (e) => {
     const newLang = e.target.value;
@@ -256,7 +293,7 @@ function SessionPage() {
                       code={code}
                       isRunning={isRunning}
                       onLanguageChange={handleLanguageChange}
-                      onCodeChange={(value) => setCode(value)}
+                      onCodeChange={handleCodeChange}
                       onRunCode={handleRunCode}
                     />
                   </Panel>
