@@ -44,6 +44,4 @@
 * **Event-Driven Middleware:** **Inngest** acts as the asynchronous backbone of the application. It listens for authentication and web events, orchestrating data synchronization smoothly between Clerk, the Stream SDK, and the primary database.
 
 ---
-       |    (Webhook Event)                              +---> [ Socket Sync Engine ]
-       |          v
-       +---> [ Inngest Middleware ] ---> [ Database ] & [ Stream SDK User Sync ]
+ 
