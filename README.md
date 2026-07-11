@@ -12,7 +12,6 @@ DevGlance is a full-stack collaborative coding platform that lives in the space 
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Stream](https://img.shields.io/badge/Stream-Video%20%2B%20Chat-005FFF)](https://getstream.io/)
 [![Clerk](https://img.shields.io/badge/Clerk-Auth-6C47FF)](https://clerk.com/)
-[![License](https://img.shields.io/badge/License-ISC-yellow)](#license)
 
 </div>
 
