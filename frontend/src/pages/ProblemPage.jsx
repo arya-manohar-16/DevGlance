@@ -119,6 +119,8 @@ function ProblemPage() {
               currentProblemId={currentProblemId}
               onProblemChange={handleProblemChange}
               allProblems={Object.values(PROBLEMS)}
+              code={code}
+              language={selectedLanguage}
             />
           </Panel>
 
