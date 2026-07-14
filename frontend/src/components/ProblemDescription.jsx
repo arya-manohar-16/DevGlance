@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { getDifficultyBadgeClass } from "../lib/utils";
 import AIAssistant from "./AIAssistant";
+import { Send, SparkleIcon, SparklesIcon } from "lucide-react";
 
 function ProblemDescription({
   problem,
@@ -46,17 +47,38 @@ function ProblemDescription({
         <div className="tabs tabs-boxed mt-4 bg-base-200 w-fit">
           <button
             type="button"
-            className={`tab ${activeTab === "description" ? "tab-active" : ""}`}
+            className={`group tab ${
+              activeTab === "description" ? "tab-active" : ""
+            }`}
             onClick={() => setActiveTab("description")}
           >
-            Description
+            <span
+              className={`transition-colors duration-200 ${
+                activeTab === "description"
+                  ? "text-white"
+                  : "group-hover:text-white"
+              }`}
+            >
+              Description
+            </span>
           </button>
           <button
             type="button"
-            className={`tab ${activeTab === "assistant" ? "tab-active" : ""}`}
+            className={`group tab ${
+              activeTab === "assistant" ? "tab-active" : ""
+            }`}
             onClick={() => setActiveTab("assistant")}
           >
-            ✨ AI Assistant
+            <SparklesIcon
+              className={`w-4 h-4 transition-colors duration-200 ${
+                activeTab === "assistant"
+                  ? "text-info"
+                  : "text-base group-hover:text-info"
+              }`}
+            />
+            <span className="pl-1 transition-colors duration-200 group-hover:text-white">
+              AI Assistant
+            </span>
           </button>
         </div>
       </div>
@@ -77,7 +99,9 @@ function ProblemDescription({
           </div>
           {/* examples section */}
           <div className="bg-base-100 rounded-xl shadow-sm p-5 border border-base-300">
-            <h2 className="text-xl font-bold mb-4 text-base-content">Examples</h2>
+            <h2 className="text-xl font-bold mb-4 text-base-content">
+              Examples
+            </h2>
             <div className="space-y-4">
               {problem.examples.map((example, idx) => (
                 <div key={idx}>
@@ -116,7 +140,9 @@ function ProblemDescription({
 
           {/* constraints */}
           <div className="bg-base-100 rounded-xl shadow-sm p-5 border border-base-300">
-            <h2 className="text-xl font-bold mb-4 text-base-content">Constraints</h2>
+            <h2 className="text-xl font-bold mb-4 text-base-content">
+              Constraints
+            </h2>
             <ul className="space-y-2 text-base-content/90">
               {problem.constraints.map((constraint, idx) => (
                 <li key={idx} className="flex gap-2">
