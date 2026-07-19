@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { getDifficultyBadgeClass } from "../lib/utils";
 import AIAssistant from "./AIAssistant";
 import { Send, SparkleIcon, SparklesIcon } from "lucide-react";
+import ProblemSearchSelect from "./ProblemSearchSelect";
 
 function ProblemDescription({
   problem,
@@ -28,19 +29,14 @@ function ProblemDescription({
           </span>
         </div>
         <p className="text-base-content/60">{problem.category}</p>
-        {/* ProblemSelector */}
-        <div className="mt-4 hover:scale-101 transition-all">
-          <select
-            className="select select-sm w-full hover:select-info"
+        {/* ProblemSelector with Search */}
+        <div className="mt-4">
+          <ProblemSearchSelect
+            problems={allProblems}
             value={currentProblemId}
-            onChange={(e) => onProblemChange(e.target.value)}
-          >
-            {allProblems.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.title} - {p.difficulty}
-              </option>
-            ))}
-          </select>
+            onChange={(selectedProblem) => onProblemChange(selectedProblem.id)}
+            placeholder="Search and switch problem..."
+          />
         </div>
 
         {/* Tabs */}

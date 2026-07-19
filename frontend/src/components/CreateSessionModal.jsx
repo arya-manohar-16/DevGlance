@@ -2,6 +2,7 @@ import React from "react";
 import { PROBLEMS } from "../data/problems";
 import { Code2Icon, Loader2Icon, PlusIcon } from "lucide-react";
 import { LoaderIcon } from "react-hot-toast";
+import ProblemSearchSelect from "./ProblemSearchSelect";
 
 function CreateSessionModal({
   isOpen,
@@ -24,29 +25,17 @@ function CreateSessionModal({
               <span className="label-text font-semibold">Select Problem</span>
               <span className="label-text-alt text-error">*</span>
             </label>
-            <select
-              className="select w-full"
+            <ProblemSearchSelect
+              problems={problems}
               value={roomConfig.problem}
-              onChange={(e) => {
-                const selectedProbem = problems.find(
-                  (p) => p.title === e.target.value,
-                );
+              onChange={(selectedProblem) => {
                 setRoomConfig({
-                  difficulty: selectedProbem.difficulty,
-                  problem: e.target.value,
+                  difficulty: selectedProblem.difficulty,
+                  problem: selectedProblem.title,
                 });
               }}
-            >
-              <option value="" disabled>
-                Choose a coding problem...
-              </option>
-
-              {problems.map((problem) => (
-                <option key={problem.id} value={problem.title}>
-                  {problem.title} ({problem.difficulty})
-                </option>
-              ))}
-            </select>
+              placeholder="Search for a coding problem..."
+            />
           </div>
           {/* Room summary */}
           {roomConfig.problem && (
