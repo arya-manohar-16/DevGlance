@@ -1,13 +1,28 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import { PROBLEMS } from '../data/problems.js'
 import { Link } from 'react-router';
-import { ChevronRightIcon, Code2Icon } from 'lucide-react';
+import { ChevronRightIcon, Code2Icon, SearchIcon, XIcon } from 'lucide-react';
 import { getDifficultyBadgeClass } from '../lib/utils.js';
 
 function ProblemsPage() {
 
   const problems = Object.values(PROBLEMS);    
+  const [searchQuery, setSearchQuery] = useState('');
+  const [difficultyFilter, setDifficultyFilter] = useState('All');
+
+  // Filter problems based on search and difficulty
+  const filteredProblems = problems.filter(problem => {
+    const matchesSearch = !searchQuery || 
+      problem.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      problem.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      problem.difficulty.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesDifficulty = difficultyFilter === 'All' || 
+      problem.difficulty === difficultyFilter;
+    
+    return matchesSearch && matchesDifficulty;
+  });
 
   const easyProblemsCount = problems.filter(p => p.difficulty === "Easy").length;
   const mediumProblemsCount = problems.filter(p => p.difficulty === "Medium").length;
@@ -23,8 +38,79 @@ function ProblemsPage() {
                 Improve your coding skills through practice, discussion, and feedback. 
               </p>
           </div>
+
+          {/* Search and Filter Bar */}
+          <div className='mb-6 space-y-4'>
+            <div className='flex items-center gap-3'>
+              <div className='relative flex-1'>
+                <SearchIcon className='absolute left-4 top-1/2 -translate-y-1/2 size-5 text-base-content/40' />
+                <input
+                  type='text'
+                  className='input w-full pl-12 pr-10 bg-base-100 focus:input-info transition-all duration-200'
+                  placeholder='Search problems by title, category, or difficulty...'
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                {searchQuery && (
+                  <button
+                    className='absolute right-3 top-1/2 -translate-y-1/2 btn btn-ghost btn-xs btn-circle'
+                    onClick={() => setSearchQuery('')}
+                  >
+                    <XIcon className='size-3' />
+                  </button>
+                )}
+              </div>
+            </div>
+            <div className='flex items-center gap-2'>
+              {['All', 'Easy', 'Medium', 'Hard'].map((difficulty) => (
+                <button
+                  key={difficulty}
+                  className={`btn btn-sm transition-all duration-200 ${
+                    difficultyFilter === difficulty
+                      ? difficulty === 'All'
+                        ? 'btn-info'
+                        : difficulty === 'Easy'
+                        ? 'btn-success'
+                        : difficulty === 'Medium'
+                        ? 'btn-warning'
+                        : 'btn-error'
+                      : 'btn-ghost'
+                  }`}
+                  onClick={() => setDifficultyFilter(difficulty)}
+                >
+                  {difficulty}
+                  {difficulty !== 'All' && (
+                    <span className='badge badge-xs ml-1'>
+                      {difficulty === 'Easy' ? easyProblemsCount : difficulty === 'Medium' ? mediumProblemsCount : hardProblemsCount}
+                    </span>
+                  )}
+                </button>
+              ))}
+              {(searchQuery || difficultyFilter !== 'All') && (
+                <span className='text-sm text-base-content/50 ml-2'>
+                  {filteredProblems.length} of {problems.length} problems
+                </span>
+              )}
+            </div>
+          </div>
+
            <div className='space-y-4'>
-              {problems.map(problem =>(
+              {filteredProblems.length === 0 ? (
+                <div className='card bg-base-100 p-12 text-center'>
+                  <SearchIcon className='size-12 mx-auto mb-4 text-base-content/20' />
+                  <h3 className='text-xl font-semibold mb-2'>No problems found</h3>
+                  <p className='text-base-content/50'>
+                    Try adjusting your search or filter criteria
+                  </p>
+                  <button 
+                    className='btn btn-info btn-sm mt-4 mx-auto'
+                    onClick={() => { setSearchQuery(''); setDifficultyFilter('All'); }}
+                  >
+                    Clear Filters
+                  </button>
+                </div>
+              ) : (
+              filteredProblems.map(problem =>(
                 <Link key={problem.id}
                   to={`/problem/${problem.id}`}
                   className='card bg-base-100 hover:scale-[1.01] transition-transform'
@@ -57,7 +143,7 @@ function ProblemsPage() {
                     </div>
                   </div>
                 </Link>
-              ))}
+              )))}
            </div> 
 
            {/*Stats*/}
