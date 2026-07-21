@@ -95,7 +95,7 @@ function HomePage() {
             </div>
     
             {/* STATS */}
-            
+            <div className="flex flex-wrap gap-8 justify-center"></div>
           </div>
 
           {/* RIGHT IMAGE */}
