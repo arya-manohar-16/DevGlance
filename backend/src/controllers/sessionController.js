@@ -1,9 +1,10 @@
 import { chatClient, streamClient } from "../lib/stream.js";
 import Session from "../models/Session.js";
+import bcrypt from "bcryptjs";
 
 export async function createSession(req, res) {
   try {
-    const { problem, difficulty } = req.body;
+    const { problem, difficulty, isPublic = true, password = "" } = req.body;
     const userId = req.user._id;
     const clerkId = req.user.clerkId;
 
@@ -11,11 +12,21 @@ export async function createSession(req, res) {
       return res.status(400).json({ message: "Problem and difficulty are required" });
     }
 
+    if (!isPublic && !password) {
+      return res.status(400).json({ message: "Password is required for private sessions" });
+    }
+
+    let hashedPassword = "";
+    if (!isPublic && password) {
+      const salt = await bcrypt.genSalt(10);
+      hashedPassword = await bcrypt.hash(password, salt);
+    }
+
     // generate a unique call id for stream video
     const callId = `session_${Date.now()}_${Math.random().toString(36).substring(7)}`;
 
     // create session in db
-    const session = await Session.create({ problem, difficulty, host: userId, callId });
+    const session = await Session.create({ problem, difficulty, host: userId, callId, isPublic, password: hashedPassword });
 
     // create stream video call
     await streamClient.video.call("default", callId).getOrCreate({
@@ -44,10 +55,11 @@ export async function createSession(req, res) {
 export async function getActiveSessions(_, res) {
   try {
     const sessions = await Session.find({ status: "active" })
+      .select("-password")
       .populate("host", "name profileImage email clerkId")
       .populate("participant", "name profileImage email clerkId")
       .sort({ createdAt: -1 })
-      .limit(20);
+      .limit(100);
 
     res.status(200).json({ sessions });
   } catch (error) {
@@ -65,6 +77,7 @@ export async function getMyRecentSessions(req, res) {
       status: "completed",
       $or: [{ host: userId }, { participant: userId }],
     })
+      .select("-password")
       .sort({ createdAt: -1 })
       .limit(20);
 
@@ -80,6 +93,7 @@ export async function getSessionById(req, res) {
     const { id } = req.params;
 
     const session = await Session.findById(id)
+      .select("-password")
       .populate("host", "name email profileImage clerkId")
       .populate("participant", "name email profileImage clerkId");
 
@@ -95,6 +109,7 @@ export async function getSessionById(req, res) {
 export async function joinSession(req, res) {
   try {
     const { id } = req.params;
+    const { password } = req.body;
     const userId = req.user._id;
     const clerkId = req.user.clerkId;
 
@@ -108,6 +123,13 @@ export async function joinSession(req, res) {
 
     if (session.host.toString() === userId.toString()) {
       return res.status(400).json({ message: "Host cannot join their own session as participant" });
+    }
+
+    if (!session.isPublic) {
+      const isMatch = await bcrypt.compare(password, session.password);
+      if (!isMatch) {
+        return res.status(401).json({ message: "Invalid password for private session" });
+      }
     }
 
     // check if session is already full - has a participant

@@ -17,8 +17,10 @@ export const sessionApi = {
         const response = await axiosInstance.get(`/sessions/${id}`)
         return response.data
     },
-    joinSession: async(id)=>{
-        const response = await axiosInstance.post(`/sessions/${id}/join`)
+    joinSession: async(data)=>{
+        const id = typeof data === 'string' ? data : data.id;
+        const password = typeof data === 'string' ? "" : data.password;
+        const response = await axiosInstance.post(`/sessions/${id}/join`, { password })
         return response.data
     },
     endSession: async(id)=>{

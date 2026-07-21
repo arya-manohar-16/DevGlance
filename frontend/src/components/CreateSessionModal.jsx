@@ -30,12 +30,35 @@ function CreateSessionModal({
               value={roomConfig.problem}
               onChange={(selectedProblem) => {
                 setRoomConfig({
+                  ...roomConfig,
                   difficulty: selectedProblem.difficulty,
                   problem: selectedProblem.title,
                 });
               }}
               placeholder="Search for a coding problem..."
             />
+          </div>
+          {/* privacy section */}
+          <div className="space-y-4">
+            <label className="label cursor-pointer flex justify-start gap-4">
+              <span className="label-text font-semibold">Public Session</span>
+              <input type="checkbox" className="toggle toggle-primary" checked={roomConfig.isPublic} onChange={(e) => setRoomConfig({...roomConfig, isPublic: e.target.checked})} />
+            </label>
+            {!roomConfig.isPublic && (
+              <div className="space-y-2">
+                <label className="label">
+                  <span className="label-text font-semibold">Password</span>
+                  <span className="label-text-alt text-error">*</span>
+                </label>
+                <input
+                  type="password"
+                  placeholder="Enter session password"
+                  className="input input-bordered w-full"
+                  value={roomConfig.password}
+                  onChange={(e) => setRoomConfig({ ...roomConfig, password: e.target.value })}
+                />
+              </div>
+            )}
           </div>
           {/* Room summary */}
           {roomConfig.problem && (
@@ -62,7 +85,7 @@ function CreateSessionModal({
           <button
             className="btn btn-primary gap-2"
             onClick={onCreateRoom}
-            disabled={isCreating || !roomConfig.problem}
+            disabled={isCreating || !roomConfig.problem || (!roomConfig.isPublic && !roomConfig.password)}
           >
             {isCreating ? (
               <Loader2Icon className="size-5 animate-spin" />

@@ -15,6 +15,8 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
     let videoCall = null;
     let chatClientInstance = null;
 
+    let isMounted = true;
+
     const initCall = async () => {
       if (!session?.callId) return;
       if (!isHost && !isParticipant) return;
@@ -32,10 +34,18 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
           token
         );
 
+        if (!isMounted) return;
+
         setStreamClient(client);
 
         videoCall = client.call("default", session.callId);
         await videoCall.join({ create: true });
+        
+        if (!isMounted) {
+          videoCall.leave();
+          return;
+        }
+        
         setCall(videoCall);
 
         const apiKey = import.meta.env.VITE_STREAM_API_KEY;
@@ -49,16 +59,27 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
           },
           token
         );
+        
+        if (!isMounted) {
+          chatClientInstance.disconnectUser();
+          return;
+        }
+        
         setChatClient(chatClientInstance);
 
         const chatChannel = chatClientInstance.channel("messaging", session.callId);
         await chatChannel.watch();
+        
+        if (!isMounted) return;
+        
         setChannel(chatChannel);
       } catch (error) {
-        toast.error("Failed to join video call");
-        console.error("Error init call", error);
+        if (isMounted) {
+          toast.error("Failed to join video call");
+          console.error("Error init call", error);
+        }
       } finally {
-        setIsInitializingCall(false);
+        if (isMounted) setIsInitializingCall(false);
       }
     };
 
@@ -66,6 +87,7 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
 
     // cleanup - performance reasons
     return () => {
+      isMounted = false;
       // iife
       (async () => {
         try {
@@ -77,7 +99,7 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
         }
       })();
     };
-  }, [session, loadingSession, isHost, isParticipant]);
+  }, [session?.callId, session?.status, loadingSession, isHost, isParticipant]);
 
   return {
     streamClient,
