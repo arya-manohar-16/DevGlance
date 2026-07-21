@@ -4,7 +4,7 @@ function StatsCards({ activeSessionsCount, recentSessionsCount }) {
   return (
     <div className="lg:col-span-1 grid grid-cols-1 gap-6">
       {/* Active Count */}
-      <div className="card bg-base-100 border-2 hover:scale-101 border-info/60 hover:border-info duration-200 transition-all">
+      <div className="card bg-base-100/70 backdrop-blur-md border-2 hover:scale-101 border-info/60 hover:border-info duration-200 transition-all">
         <div className="card-body">
           <div className="flex items-center justify-between mb-3">
             <div className="p-3 bg-info/10 rounded-2xl">
@@ -18,7 +18,7 @@ function StatsCards({ activeSessionsCount, recentSessionsCount }) {
       </div>
 
       {/* Recent Count */}
-      <div className="card bg-base-100 border-2 hover:scale-101 border-info/60 hover:border-info duration-200 transition-all">
+      <div className="card bg-base-100/70 backdrop-blur-md border-2 hover:scale-101 border-info/60 hover:border-info duration-200 transition-all">
         <div className="card-body">
           <div className="flex items-center justify-between mb-3">
             <div className="p-3 bg-info/10 rounded-2xl">

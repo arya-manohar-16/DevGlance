@@ -4,7 +4,7 @@ import { formatDistanceToNow } from "date-fns";
 
 function RecentSessions({ sessions, isLoading }) {
   return (
-    <div className="card bg-base-100 border-2 border-accent/40 hover:scale-101 duration-200 transition-all hover:border-accent/60 mt-8">
+    <div className="card bg-base-100/70 backdrop-blur-md border-2 border-accent/40 hover:scale-101 duration-200 transition-all hover:border-accent/60 mt-8">
       <div className="card-body">
         <div className="flex items-center gap-3 mb-6">
           <div className="p-2 bg-gradient-to-br from-accent to-accent/50 rounded-xl">
@@ -25,7 +25,7 @@ function RecentSessions({ sessions, isLoading }) {
                 className={`card relative ${
                   session.status === "active"
                     ? "bg-success/10 border-success/30 hover:border-success/60"
-                    : "bg-base-200 border-base-300 hover:border-primary/30"
+                    : "bg-base-200/50 backdrop-blur-sm border-base-300 hover:border-primary/30"
                 }`}
               >
                 {session.status === "active" && (

@@ -4,6 +4,7 @@ import { PROBLEMS } from '../data/problems.js'
 import { Link } from 'react-router';
 import { ChevronRightIcon, Code2Icon, SearchIcon, XIcon } from 'lucide-react';
 import { getDifficultyBadgeClass } from '../lib/utils.js';
+import CursorEffect from '../components/CursorEffect.jsx';
 
 function ProblemsPage() {
 
@@ -28,8 +29,9 @@ function ProblemsPage() {
   const mediumProblemsCount = problems.filter(p => p.difficulty === "Medium").length;
   const hardProblemsCount = problems.filter(p => p.difficulty === "Hard").length;
   return (
-     <>
-      <div className='min-h-screen bg-base-200'>
+    <div className='min-h-screen bg-base-200 relative'>
+      <CursorEffect />
+      <div className="relative z-10">
         <Navbar/>
         <div className='max-w-6xl mx-auto px-4 py-12'>
           <div className='mb-8'>
@@ -46,7 +48,7 @@ function ProblemsPage() {
                 <SearchIcon className='absolute left-4 top-1/2 -translate-y-1/2 size-5 text-base-content/40' />
                 <input
                   type='text'
-                  className='input w-full pl-12 pr-10 bg-base-100 focus:input-info transition-all duration-200'
+                  className='input w-full pl-12 pr-10 bg-base-100/70 backdrop-blur-md border border-base-content/10 focus:input-info transition-all duration-200'
                   placeholder='Search problems by title, category, or difficulty...'
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -96,7 +98,7 @@ function ProblemsPage() {
 
            <div className='space-y-4'>
               {filteredProblems.length === 0 ? (
-                <div className='card bg-base-100 p-12 text-center'>
+                <div className='card bg-base-100/70 backdrop-blur-md border border-base-content/10 p-12 text-center'>
                   <SearchIcon className='size-12 mx-auto mb-4 text-base-content/20' />
                   <h3 className='text-xl font-semibold mb-2'>No problems found</h3>
                   <p className='text-base-content/50'>
@@ -113,7 +115,7 @@ function ProblemsPage() {
               filteredProblems.map(problem =>(
                 <Link key={problem.id}
                   to={`/problem/${problem.id}`}
-                  className='card bg-base-100 hover:scale-[1.01] transition-transform'
+                  className='card bg-base-100/70 backdrop-blur-md border border-base-content/10 hover:border-info/30 hover:shadow-lg hover:shadow-info/10 hover:scale-[1.01] transition-all duration-300'
                 >
                   <div className=' card-body'>
                     <div className='flex items-center justify-between gap-4'>
@@ -147,7 +149,7 @@ function ProblemsPage() {
            </div> 
 
            {/*Stats*/}
-           <div className='mt-12 card bg-base-100 shadow-lg'>
+           <div className='mt-12 card bg-base-100/70 backdrop-blur-md border border-base-content/10 shadow-lg'>
               <div className='card-body'>
                 <div className=' stats stats-vertical lg:stats-horizontal'>
                   <div className='stat'>
@@ -171,7 +173,7 @@ function ProblemsPage() {
            </div>
         </div>
       </div> 
-     </>
+    </div>
   )
 }
 
