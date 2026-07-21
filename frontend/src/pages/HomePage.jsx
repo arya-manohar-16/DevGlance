@@ -10,9 +10,13 @@ import {
 } from "lucide-react";
 
 import { SignInButton } from "@clerk/clerk-react";
+import CursorEffect from "../components/CursorEffect.jsx";
+
 function HomePage() {
   return (
-    <div className="bg-gradient-to-br from-base-100 via-base-200 to-base-300e">
+    <div className="bg-gradient-to-br from-base-100 via-base-200 to-base-300e relative">
+      <CursorEffect />
+      <div className="relative z-10">
       <nav className="bg-base-100/80 backdrop-blur-md border-b border-primary/20 sticky top-0 z-50 shadow-lg">
         <div className="max-w-7xl mx-auto p-4 flex items-center justify-between">
           <Link
@@ -44,10 +48,7 @@ function HomePage() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* LEFT CONTENT */}
           <div className="space-y-8">
-            <div className="badge badge-primary badge-lg transition-all hover:scale-105 duration-200">
-              <ZapIcon className="size-4" />
-              Real-time Collaboration
-            </div>
+            <div></div>
 
             <h1 className="text-5xl lg:text-7xl font-black leading-tight">
               <span className="bg-gradient-to-br from-primary-content via-info to-primary bg-clip-text text-transparent">
@@ -92,17 +93,19 @@ function HomePage() {
                 Watch Demo
               </button>
             </div>
-
+    
             {/* STATS */}
             
           </div>
 
           {/* RIGHT IMAGE */}
-          <img
-            src="/hero.png"
-            alt="CodeCollab Platform"
-            className="w-full h-auto rounded-3xl shadow-2xl border-4 border-base-100 hover:scale-105 transition-transform duration-500"
-          />
+          <div className="rounded-3xl p-1.5 bg-gradient-to-br from-info to-primary shadow-2xl hover:scale-105 transition-transform duration-500">
+            <img
+              src="/hero.png"
+              alt="CodeCollab Platform"
+              className="w-full h-auto rounded-[1.4rem] translate-y-1.5"
+            />
+          </div>
         </div>
       </div>
 
@@ -126,7 +129,7 @@ function HomePage() {
         {/* FEATURES GRID */}
         <div className="grid md:grid-cols-3 gap-8">
           {/* Feature 1 */}
-          <div className="card bg-base-100 shadow-xl">
+          <div className="card bg-base-100/70 backdrop-blur-md border border-base-content/10 hover:border-info/30 hover:shadow-lg hover:shadow-info/10 transition-all duration-300 shadow-xl">
             <div className="card-body items-center text-center">
               <div className="size-16 bg-info/10 rounded-2xl flex items-center justify-center mb-4">
                 <VideoIcon className="size-8 text-info" />
@@ -139,7 +142,7 @@ function HomePage() {
           </div>
 
           {/* Feature 2 */}
-          <div className="card bg-base-100 shadow-xl">
+          <div className="card bg-base-100/70 backdrop-blur-md border border-base-content/10 hover:border-info/30 hover:shadow-lg hover:shadow-info/10 transition-all duration-300 shadow-xl">
             <div className="card-body items-center text-center">
               <div className="size-16 bg-info/10 rounded-2xl flex items-center justify-center mb-4">
                 <Code2Icon className="size-8 text-info" />
@@ -151,7 +154,7 @@ function HomePage() {
           </div>
 
           {/* Feature 3 */}
-          <div className="card bg-base-100 shadow-xl">
+          <div className="card bg-base-100/70 backdrop-blur-md border border-base-content/10 hover:border-info/30 hover:shadow-lg hover:shadow-info/10 transition-all duration-300 shadow-xl">
             <div className="card-body items-center text-center">
               <div className="size-16 bg-info/10 rounded-2xl flex items-center justify-center mb-4">
                 <UsersIcon className="size-8 text-info" />
@@ -165,6 +168,7 @@ function HomePage() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }

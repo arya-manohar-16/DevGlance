@@ -13,6 +13,7 @@ import StatsCards from "../components/StatsCards";
 import ActiveSessions from "../components/ActiveSessions";
 import RecentSessions from "../components/RecentSessions";
 import CreateSessionModal from "../components/CreateSessionModal";
+import CursorEffect from "../components/CursorEffect.jsx";
 
 function DashboardPage() {
   const navigate = useNavigate();
@@ -53,8 +54,10 @@ function DashboardPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-base-300">
-        <Navbar />
+      <div className="min-h-screen bg-base-300 relative">
+        <CursorEffect />
+        <div className="relative z-10">
+          <Navbar />
         <WelcomeSection onCreateSession={() => setShowCreateModal(true)} />
         {/* Grid Layout */}
         <div className="container mx-auto px-6 pb-16">
@@ -73,6 +76,7 @@ function DashboardPage() {
             sessions = {recentSessions}
             isLoading ={loadingRecentSessions}
           />
+        </div>
         </div>
       </div>
       <CreateSessionModal
