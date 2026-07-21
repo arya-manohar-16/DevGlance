@@ -16,6 +16,7 @@
     "@langchain/core": "^1.2.2",
     "@langchain/google-genai": "^2.2.0",
     "@stream-io/node-sdk": "^0.7.12",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "devglance": "file:..",
     "dotenv": "^17.2.3",

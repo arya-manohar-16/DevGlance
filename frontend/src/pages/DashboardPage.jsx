@@ -19,7 +19,7 @@ function DashboardPage() {
   const navigate = useNavigate();
   const { user } = useUser();
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [roomConfig, setRoomConfig] = useState({ problem: "", difficulty: "" });
+  const [roomConfig, setRoomConfig] = useState({ problem: "", difficulty: "", isPublic: true, password: "" });
 
   const createSessionMutation = useCreateSession();
 
@@ -34,6 +34,8 @@ function DashboardPage() {
       {
         problem: roomConfig.problem,
         difficulty: roomConfig.difficulty.toLowerCase(),
+        isPublic: roomConfig.isPublic,
+        password: roomConfig.password,
       },
       {
         onSuccess: (data) => {
@@ -81,7 +83,10 @@ function DashboardPage() {
       </div>
       <CreateSessionModal
         isOpen={showCreateModal}
-        onClose={() => setShowCreateModal(false)}
+        onClose={() => {
+          setShowCreateModal(false);
+          setRoomConfig({ problem: "", difficulty: "", isPublic: true, password: "" });
+        }}
         roomConfig={roomConfig}
         setRoomConfig={setRoomConfig}
         onCreateRoom={handleCreateRoom}

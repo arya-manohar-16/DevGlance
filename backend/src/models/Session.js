@@ -25,6 +25,14 @@ const sessionSchema = new mongoose.Schema({
         enum: ["active", "completed"],
         default: "active"
     },
+    isPublic:{
+        type: Boolean,
+        default: true
+    },
+    password:{
+        type: String,
+        default: ""
+    },
     //Stream Video call ID
     callId:{
         type: String,

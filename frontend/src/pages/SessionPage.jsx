@@ -55,9 +55,15 @@ function SessionPage() {
   useEffect(() => {
     if (!session || !user || loadingSession) return;
     if (isHost || isParticipant) return;
+    
+    if (!session.isPublic) {
+      navigate("/dashboard");
+      return;
+    }
+    
     joinSessionMutation.mutate(id, { onSuccess: refetch });
     // remove the joinSessionMutation, refetch from dependencies to avoid infinite loop
-  }, [session, user, loadingSession, isHost, isParticipant, id]);
+  }, [session, user, loadingSession, isHost, isParticipant, id, navigate]);
 
   // update code when problem loads or changes
   useEffect(() => {
